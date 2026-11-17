@@ -1175,7 +1175,9 @@ zz_zll_znunu = zz.add_process(
 zz_zll_zll = zz.add_process(
     name="zz_zll_zll",
     id=8130,
-    xsecs=multiply_xsecs(zz, const.br_zz.llll),
+    xsecs={
+        13: Number(1.256),
+    },
 )
 
 # cross sections 13.6TeV based on https://twiki.cern.ch/twiki/bin/viewauth/CMS/MATRIXCrossSectionsat13p6TeV
