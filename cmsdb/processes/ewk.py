@@ -904,6 +904,11 @@ wp_lnu_xs_13p6 = const.n_leps * Number(12122.5, {
     "pdf": 0.007j,
 })
 
+# per-flavour inclusive W -> l nu NNLO cross section (MATRIX, 13.6 TeV), used to normalise the
+# inclusive WtoENu/WtoMuNu/WtoTauNu-2Jets FxFx samples
+for _w_flavor_proc in (w_enu, w_munu, w_taunu):
+    _w_flavor_proc.set_xsec(13.6, (wm_lnu_xs_13p6 + wp_lnu_xs_13p6) / const.n_leps)
+
 w_lnu = w.add_process(
     name="w_lnu",
     id=6100,

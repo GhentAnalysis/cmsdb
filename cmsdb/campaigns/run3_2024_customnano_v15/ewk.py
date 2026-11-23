@@ -228,6 +228,41 @@ for cpn in [cpn24, cpn25]:
         n_events=14991109,
     )
 
+    # inclusive W -> l nu FxFx samples split by lepton flavour (unskimmed ttH production by ljeppe,
+    # taken from juvanden's cfFakeRates cmsdb); they overlap with the w_lnu_j* bins above, use one or the other
+    cpn.add_dataset(
+        name="w_enu_amcatnlo",
+        id=3410223,
+        processes=[procs.w_enu],
+        keys=[
+            "/WtoENu-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/ljeppe-NanoTuples-uParTv3-parTlepID-noskim-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        ],
+        n_files=6809,
+        n_events=551472268,
+    )
+
+    cpn.add_dataset(
+        name="w_munu_amcatnlo",
+        id=3410218,
+        processes=[procs.w_munu],
+        keys=[
+            "/WtoMuNu-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/ljeppe-NanoTuples-uParTv3-parTlepID-noskim-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        ],
+        n_files=6500,
+        n_events=534903016,
+    )
+
+    cpn.add_dataset(
+        name="w_taunu_amcatnlo",
+        id=3410220,
+        processes=[procs.w_taunu],
+        keys=[
+            "/WtoTauNu-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/ljeppe-NanoTuples-uParTv3-parTlepID-noskim-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        ],
+        n_files=5899,
+        n_events=499554739,
+    )
+
     # cpn.add_dataset(
     #     name="PLACEHOLDER_madgraph",
     #     id=3371584,
