@@ -284,40 +284,40 @@ cpn.add_dataset(
 # )
 #
 
-# cpn.add_dataset(
-#     name="PLACEHOLDER_amcatnlo",
-#     id=3371740,
-#     processes=[procs.PLACEHOLDER],
-#     keys=[
-#         "/DYto2E-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
-#     ],
-#     n_files=1608,
-#     n_events=139246435,
-# )
+cpn.add_dataset(
+    name="dy_ee_m10to50_amcatnlo",
+    id=3371740,
+    processes=[procs.dy_ee_m10to50],
+    keys=[
+        "/DYto2E-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=1608,
+    n_events=139246435,
+)
 #
 
-# cpn.add_dataset(
-#     name="PLACEHOLDER_amcatnlo",
-#     id=3371498,
-#     processes=[procs.PLACEHOLDER],
-#     keys=[
-#         "/DYto2Mu-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
-#     ],
-#     n_files=1966,
-#     n_events=144880610,
-# )
+cpn.add_dataset(
+    name="dy_mumu_m10to50_amcatnlo",
+    id=3371498,
+    processes=[procs.dy_mumu_m10to50],
+    keys=[
+        "/DYto2Mu-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=1966,
+    n_events=144880610,
+)
 #
 
-# cpn.add_dataset(
-#     name="PLACEHOLDER_amcatnlo",
-#     id=3371625,
-#     processes=[procs.PLACEHOLDER],
-#     keys=[
-#         "/DYto2Tau-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
-#     ],
-#     n_files=1570,
-#     n_events=133319951,
-# )
+cpn.add_dataset(
+    name="dy_tautau_m10to50_amcatnlo",
+    id=3371625,
+    processes=[procs.dy_tautau_m10to50],
+    keys=[
+        "/DYto2Tau-2Jets_Bin-MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=1570,
+    n_events=133319951,
+)
 #
 
 cpn.add_dataset(
