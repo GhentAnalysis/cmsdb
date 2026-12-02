@@ -385,11 +385,13 @@ tx = Process(
     xsecs={},
 )
 
+# NLO XSDB xsec * k-factor
+tzq_kfactor = 1.38
 tzq = tx.add_process(
     name="tzq",
     id=2500,
     label="tZq",
-    xsecs={13: 0.07358, 13.6: Number(0.07968)},
+    xsecs={13: 0.07358, 13.6: tzq_kfactor * Number(0.07968)},
 )
 
 tzq_wlnu = tzq.add_process(
@@ -505,14 +507,14 @@ ttz_zlep_m1to10 = ttz.add_process(
     },
 )
 
-# based on GenXSecAnalyzer
-
+# LO XSDB xsec * k-factor
+ttz_kfactor = 1.2
 ttz_zll_m4to50 = ttz.add_process(
     name="ttz_zll_m4to50",
     id=3115,
     xsecs={
         # XSDB
-        13.6: Number(0.03949, {
+        13.6: ttz_kfactor * Number(0.03949, {
             "total": 0.00002728,
         }),
     },
@@ -524,7 +526,7 @@ ttz_zll_m50toinf = ttz.add_process(
     xsecs={
         13: Number(0.0822),
         # XSDB
-        13.6: Number(0.08646, {
+        13.6: ttz_kfactor * Number(0.08646, {
             "total": 0.0000552,
         }),
     },
@@ -618,7 +620,7 @@ ttw = ttv.add_process(
     label=f"{tt.label}W",
     xsecs={
         # 13: Number(0.592, {
-        #     "scale": (0.261j, 0.162j),
+        #     "scale": (0.261j, 0.162j)
         #     "pdf": 0.021j,
         # }),
         13: Number(0.7224, {
@@ -641,22 +643,25 @@ ttw = ttv.add_process(
     },
 )
 
+ttw_kfactor = 1.083
+# LO XSDB xsec * k-factor
 ttw_wlnu = ttw.add_process(
     name="ttw_wlnu",
     id=3210,
     xsecs={
         13: ttw.get_xsec(13) * const.br_w.lep,
-        13.6: Number(0.2471),
+        13.6: Number(0.2505) * ttw_kfactor,
     },
 )
 
+# NLO XSDB xsec * k-factor
 ttw_wlnu_ewk = ttw_wlnu.add_process(
     name="ttw_wlnu_ewk",
     id=3211,
     label=f"{ttw_wlnu.label} (EWK)",
     xsecs={
         13: Number(0.01127),
-        13.6: Number(0.01697),
+        13.6: Number(0.01769) * ttw_kfactor,
     },
 )
 
