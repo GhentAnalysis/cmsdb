@@ -353,6 +353,81 @@ cpn.add_dataset(
     n_events=349058559,
 )
 
+# jet-binned DY (amcatnloFXFX, 0J / 1J / 2J), extra statistics for the ML training
+cpn.add_dataset(
+    name="dy_ee_m50toinf_0j_amcatnlo",
+    id=3409391,
+    processes=[procs.dy_ee_m50toinf_0j],
+    keys=[
+        "/DYto2E-2Jets_Bin-0J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2E-2Jets_Bin-0J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=5231 + 3515,
+    n_events=453186919 + 242401450,
+)
+
+cpn.add_dataset(
+    name="dy_ee_m50toinf_1j_amcatnlo",
+    id=3409353,
+    processes=[procs.dy_ee_m50toinf_1j],
+    keys=[
+        "/DYto2E-2Jets_Bin-1J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2E-2Jets_Bin-1J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=5078 + 2604,
+    n_events=337205530 + 185500090,
+)
+
+cpn.add_dataset(
+    name="dy_ee_m50toinf_2j_amcatnlo",
+    id=3409364,
+    processes=[procs.dy_ee_m50toinf_2j],
+    keys=[
+        "/DYto2E-2Jets_Bin-2J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2E-2Jets_Bin-2J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2E-2Jets_Bin-2J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext2-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=4761 + 2584 + 2596,
+    n_events=270257040 + 158115065 + 146619649,
+)
+
+cpn.add_dataset(
+    name="dy_mumu_m50toinf_0j_amcatnlo",
+    id=3409393,
+    processes=[procs.dy_mumu_m50toinf_0j],
+    keys=[
+        "/DYto2Mu-2Jets_Bin-0J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2Mu-2Jets_Bin-0J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=4139 + 3205,
+    n_events=466597758 + 239810699,
+)
+
+# (the DYto2Mu 1J ext1 exists only as a 'noskim' production, not added)
+cpn.add_dataset(
+    name="dy_mumu_m50toinf_1j_amcatnlo",
+    id=3409356,
+    processes=[procs.dy_mumu_m50toinf_1j],
+    keys=[
+        "/DYto2Mu-2Jets_Bin-1J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2Mu-2Jets_Bin-1J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext2-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=4844 + 3605,
+    n_events=301339043 + 216058729,
+)
+
+cpn.add_dataset(
+    name="dy_mumu_m50toinf_2j_amcatnlo",
+    id=3409358,
+    processes=[procs.dy_mumu_m50toinf_2j],
+    keys=[
+        "/DYto2Mu-2Jets_Bin-2J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+        "/DYto2Mu-2Jets_Bin-2J-MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=4466 + 2687,
+    n_events=279548008 + 153828933,
+)
+
 # cpn.add_dataset(
 #     name="PLACEHOLDER_madgraph",
 #     id=3371659,
@@ -465,6 +540,18 @@ cpn.add_dataset(
     ],
     n_files=2834,
     n_events=248149069,
+)
+
+cpn.add_dataset(
+    name="wz_wlnu_zll_1jets_amcatnlo",
+    id=3425774,
+    processes=[procs.wz_wlnu_zll_1jets],
+    keys=[
+        "/WZto3LNu-1Jets-4FS_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/phys_higgs-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+        "/WZto3LNu-1Jets-4FS_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/phys_higgs-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+    ],
+    n_files=827 + 942,
+    n_events=57776657 + 58212962,
 )
 
 cpn.add_dataset(

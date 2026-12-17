@@ -19,6 +19,8 @@ __all__ = [
     "dy_m50toinf", "dy_m50toinf_0j", "dy_m50toinf_1j", "dy_m50toinf_2j", "dy_m50toinf_ge3j",
     "dy_m50toinf_3j", "dy_m50toinf_4j",
     "dy_ee_m50toinf", "dy_mumu_m50toinf", "dy_tautau_m50toinf",
+    "dy_ee_m50toinf_0j", "dy_ee_m50toinf_1j", "dy_ee_m50toinf_2j",
+    "dy_mumu_m50toinf_0j", "dy_mumu_m50toinf_1j", "dy_mumu_m50toinf_2j",
     "dy_m50toinf_1j_pt0to40", "dy_m50toinf_1j_pt40to100", "dy_m50toinf_1j_pt100to200", "dy_m50toinf_1j_pt200to400",
     "dy_m50toinf_1j_pt400to600", "dy_m50toinf_1j_pt600toinf",
     "dy_m50toinf_2j_pt0to40", "dy_m50toinf_2j_pt40to100", "dy_m50toinf_2j_pt100to200", "dy_m50toinf_2j_pt200to400",
@@ -346,6 +348,37 @@ dy_2j = dy.add_process(
         "njets": (2, 3),
     },
 )
+
+# N-jet binned Drell-Yan per lepton flavour (DYto2E / DYto2Mu-2Jets_Bin-{N}J-MLL-50 amcatnloFXFX samples, scaled to
+# NNLO): NLO xsecs of the flavour-inclusive DYto2L-2Jets_MLL-50_{N}J_TuneCP5_13p6TeV_amcatnloFXFX-pythia8 samples
+# from XSDB (e.g. https://xsdb-temp.app.cern.ch/xsdb/?columns=39911424&currentPage=0&pageSize=10&searchQuery=DAS%3DDYto2L-2Jets_MLL-50_0J_TuneCP5_13p6TeV_amcatnloFXFX-pythia8)  # noqa
+# (ee + mumu + tautau, therefore divided by 3)
+dy_m50toinf_nj_nlo_13p6tev_xsecs = {
+    0: Number(5378, {"tot": 8.007}),
+    1: Number(1017, {"tot": 6.264}),
+    2: Number(385.5, {"tot": 3.858}),
+}
+
+
+def _add_dy_flavour_njets(parent, flavour_label: str, njets: int, process_id: int):
+    return parent.add_process(
+        name=f"{parent.name}_{njets}j",
+        id=process_id,
+        label=rf"DY(${flavour_label}$), $m({flavour_label}) > 50$, {njets}j",
+        xsecs={13.6: dy_m50toinf_nj_nlo_13p6tev_xsecs[njets] * dy_k_factor_nlo_to_nnlo[13.6] / 3.},
+        aux={
+            "mll": (50.0, const.inf),
+            "njets": (njets, njets + 1),
+        },
+    )
+
+
+dy_ee_m50toinf_0j = _add_dy_flavour_njets(dy_ee_m50toinf, "ee", 0, 52111)
+dy_ee_m50toinf_1j = _add_dy_flavour_njets(dy_ee_m50toinf, "ee", 1, 52112)
+dy_ee_m50toinf_2j = _add_dy_flavour_njets(dy_ee_m50toinf, "ee", 2, 52113)
+dy_mumu_m50toinf_0j = _add_dy_flavour_njets(dy_mumu_m50toinf, r"\mu\mu", 0, 52121)
+dy_mumu_m50toinf_1j = _add_dy_flavour_njets(dy_mumu_m50toinf, r"\mu\mu", 1, 52122)
+dy_mumu_m50toinf_2j = _add_dy_flavour_njets(dy_mumu_m50toinf, r"\mu\mu", 2, 52123)
 
 dy_m50toinf_1j_pt0to40 = dy_m50toinf_1j.add_process(
     name="dy_m50toinf_1j_pt0to40",
@@ -1257,11 +1290,12 @@ wz_wlnu_znunu = wz.add_process(
     xsecs=multiply_xsecs(wz, const.br_w.lep * const.br_z.nunu),
 )
 
-# 13.6 TeV xsec from GenXSecAnalyzer
+# same 13.6 TeV xsec as wz_wlnu_zll (MATRIX), so that the amcatnloFXFX (WZto3LNu-1Jets-4FS) and powheg samples are
+# normalised alike (GenXSecAnalyzer value of the amcatnloFXFX sample: Number(5.297))
 wz_wlnu_zll_1jets = wz.add_process(
     name="wz_wlnu_zll_1jets",
     id=8250,
-    xsecs={13.6: Number(5.297)},
+    xsecs={13.6: wz_wlnu_zll.get_xsec(13.6)},
 )
 
 

@@ -4,6 +4,8 @@
 Top datasets for the 2024 data-taking campaign
 """
 
+from order import DatasetInfo
+
 import cmsdb.processes as procs
 from cmsdb.campaigns.run3_2024_customnano_v15 import campaign_run3_2024_customnano_v15 as cpn
 
@@ -11,12 +13,73 @@ cpn.add_dataset(
     name="tt_dl_powheg",
     id=3370666,
     processes=[procs.tt_dl],
-    keys=[
-        "/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
-        "/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
-    ],
-    n_files=5420 + 3495,
-    n_events=466380383 + 198944999,
+    info=dict(
+        nominal=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/CustomNanoAODv15-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v3-00000000000000000000000000000000/USER",  # noqa
+                "/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-ext1-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=5420 + 3495,
+            n_events=466380383 + 198944999,
+        ),
+        # systematic variations; Summer24 only has the +-3 GeV top mass samples (169.5 / 175.5 GeV)
+        hdamp_up=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_Par-Hdamp-418_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=951,
+            n_events=59984000,
+        ),
+        hdamp_down=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_Par-Hdamp-158_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=1000,
+            n_events=59894000,
+        ),
+        mtop_169p5=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_Par-MT-169p5_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=958,
+            n_events=59977000,
+        ),
+        mtop_175p5=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_Par-MT-175p5_TuneCP5_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=941,
+            n_events=59980000,
+        ),
+        cr_1=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_TuneCP5CR1_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=991,
+            n_events=59984000,
+        ),
+        cr_2=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_TuneCP5CR2_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=937,
+            n_events=59977000,
+        ),
+        tune_up=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_TuneCP5Up_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=948,
+            n_events=59950000,
+        ),
+        tune_down=DatasetInfo(
+            keys=[
+                "/TTto2L2Nu_TuneCP5Down_13p6TeV_powheg-pythia8/cmst3-NanoTuples-uParTv3-parTlepID-NanoAODv15_RunIII2024Summer24MiniAODv6-150X_v2-v2-00000000000000000000000000000000/USER",  # noqa
+            ],
+            n_files=914,
+            n_events=59967000,
+        ),
+    ),
 )
 
 cpn.add_dataset(
